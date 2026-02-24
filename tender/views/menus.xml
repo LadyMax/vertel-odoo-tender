@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Main Tender AI Menu -->
+    <menuitem
+        id="menu_tender_ai_root"
+        name="Tender AI"
+        sequence="10"
+        web_icon="tender_ai,static/description/icon.png"/>
+
+    <!-- All Leads -->
+    <menuitem
+        id="menu_crm_lead_tender"
+        name="All Leads"
+        parent="menu_tender_ai_root"
+        action="crm.crm_lead_action_pipeline"
+        sequence="10"/>
+
+    <!-- AI Analyzed Leads -->
+    <record id="action_analyzed_leads" model="ir.actions.act_window">
+        <field name="name">AI Analyzed Leads</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="domain">[('score', '>', 0)]</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem
+        id="menu_analyzed_leads"
+        name="Analyzed Leads"
+        parent="menu_tender_ai_root"
+        action="action_analyzed_leads"
+        sequence="20"/>
+
+    <!-- High Priority Leads -->
+    <record id="action_high_priority_leads" model="ir.actions.act_window">
+        <field name="name">High Priority Leads</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="domain">[('score', '>=', 70), ('relevant', '=', True)]</field>
+    </record>
+
+    <menuitem
+        id="menu_high_priority_leads"
+        name="High Priority"
+        parent="menu_tender_ai_root"
+        action="action_high_priority_leads"
+        sequence="30"/>
+</odoo>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- CRM Lead Form -->
+    <record id="crm_lead_view_form_inherit" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Add TEST button on header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_run_ai_analysis"
+                        string="AI Analysis"
+                        type="object"
+                        class="btn-primary"
+                        icon="fa-robot"/>
+            </xpath>
+            <!-- Add AI analysis result fields -->
+            <xpath expr="//sheet" position="inside">
+            <group string="AI Analysis Results" name="ai_analysis">
+                <group>
+                    <field name="relevant" widget="boolean"/>
+                    <field name="score" widget="progressbar"/>
+                    <field name="ai_category"/>
+                    <field name="action" widget="badge"/>
+                </group>
+                <group colspan="2">
+                    <field name="reason" widget="text"/>
+                </group>
+            </group>
+        </xpath>
+        </field>
+    </record>
+    <!-- CRM Lead Tree -->
+    <record id="crm_lead_view_tree_inherit" model="ir.ui.view">
+        <field name="name">crm.lead.tree.inherit</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="relevant" optional="show"/>
+                <field name="ai_category" optional="show"/>
+                <field name="score" optional="show"/>
+            </field>
+        </field>
+    </record>
+    <!--        &lt;!&ndash; CRM Lead Kanban &ndash;&gt;-->
+    <!--        <record id="crm_lead_view_kanban_inherit" model="ir.ui.view">-->
+    <!--            <field name="name">crm.lead.kanban.inherit</field>-->
+    <!--            <field name="model">crm.lead</field>-->
+    <!--            <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>-->
+    <!--            <field name="arch" type="xml">-->
+    <!--                <xpath expr="//kanban" position="before">-->
+    <!--                    <field name="relevant"/>-->
+    <!--                    <field name="category"/>-->
+    <!--                    <field name="score"/>-->
+    <!--                    <field name="reason"/>-->
+    <!--                </xpath>-->
+    <!--                <xpath expr="//t[@t-name='card']/field[@name='tag_ids']" position="after">-->
+    <!--                    <div class="o_kanban_record_subtitle mt-2">-->
+    <!--                        <span class="badge badge-info me-1">Score: <field name="score"/></span>-->
+    <!--                        <span class="badge badge-secondary me-1"><field name="category"/></span>-->
+    <!--                        <span t-if="record.relevant.raw_value" class="badge badge-success">Relevant</span>-->
+    <!--                    </div>-->
+    <!--                </xpath>-->
+    <!--            </field>-->
+    <!--        </record>-->
+</odoo>

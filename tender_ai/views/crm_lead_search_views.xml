@@ -1,0 +1,35 @@
+<!--<?xml version="1.0" encoding="UTF-8"?>-->
+<!--<odoo>-->
+<!--    <data>-->
+<!--        &lt;!&ndash; CRM Lead Search &ndash;&gt;-->
+<!--        <record id="crm_lead_view_search_inherit" model="ir.ui.view">-->
+<!--            <field name="name">crm.lead.search.inherit</field>-->
+<!--            <field name="model">crm.lead</field>-->
+<!--            <field name="inherit_id" ref="crm.view_crm_lead_filter"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                &lt;!&ndash; Add search field &ndash;&gt;-->
+<!--                <xpath expr="//search" position="inside">-->
+<!--                    <field name="category"/>-->
+<!--                    <field name="reason"/>-->
+<!--                </xpath>-->
+<!--                &lt;!&ndash; Add filter &ndash;&gt;-->
+<!--                <xpath expr="//filter[@name='my_pipeline']" position="after">-->
+<!--                    <separator/>-->
+<!--                    <filter name="relevant_leads" string="Relevant Leads"-->
+<!--                            domain="[('relevant', '=',True)]"/>-->
+<!--                    <filter name="high_score" string="High Score (80+)"-->
+<!--                            domain="[('score', '>=', 80)]"/>-->
+<!--                    <filter name="medium_score" string="Medium Score (50-80)"-->
+<!--                            domain="[('score', '>=', 50), ('score', '&lt;' 80)]"/>-->
+<!--                    <filter name="low_score" string="Low Score"-->
+<!--                            domain="[('score', '&lt;' 50)]"/>-->
+<!--                </xpath>-->
+<!--                &lt;!&ndash; Group selection &ndash;&gt;-->
+<!--                <xpath expr="//group[@name='groupby_right']" position="inside">-->
+<!--                    <filter name="groupby_relevant" string="Relevant" context="{'group_by': 'relevant'}"/>-->
+<!--                    <filter name="groupby_category" string="Category" context="{'group_by': 'category'}"/>-->
+<!--                </xpath>-->
+<!--            </field>-->
+<!--        </record>-->
+<!--    </data>-->
+<!--</odoo>-->
